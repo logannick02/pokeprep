@@ -22,3 +22,12 @@ export const formatMovAbil = (toFormat: string) => {
 export const formatName = (toFormat: string) => {
     return toFormat.split("-").map(part => part.charAt(0).toUpperCase() + part.slice(1)).join("-");
 }
+
+export const calcStat = (iv: number, ev: number, base: number, nature: number, level: number) => {
+  return (((((2 * base) + iv + (ev/4)) * level)/100 + 5) * nature) | 0;
+}
+
+// TODO
+export const calcHp = (iv: number, ev: number, base: number, level: number) => {
+  return (((((2 * base) + iv + (ev/4)) * level)/100) + level + 10) | 0;
+}

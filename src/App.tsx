@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { GenerationProvider } from "./context/GenerationContext";
 import { Pokemon } from './classes/Pokemon';
-import { Button } from './components/Button/Button'
 import { Team } from './components/Team/Team'
 import { Header } from './components/Header/Header';
+import { Footer } from './components/Footer/Footer';
 import { UtilWrapper } from './components/UtilWrapper/UtilWrapper'
 import './App.css'
 
@@ -28,17 +28,22 @@ function App() {
     });
   }
 
-  // TODO: move main and footer into their own components
-  // key main such that when generation is changed it will remount everything
+  const handleGenerationChange = (gen: number) => {
+    setYourTeam([]);
+    setOpponentTeam([]);
+    setGeneration(gen);
+  }
+
+  // TODO:
   // update the way Pokemon are updated by creating a new instance
   // change it to a type rather than a class ??
   
   return (
-    <GenerationProvider generation={generation} setGeneration={setGeneration}>
-      <>
-        <Header generation={generation} setGeneration={setGeneration}/>
+    <GenerationProvider generation={generation} setGeneration={handleGenerationChange}>
+        <Header generation={generation} setGeneration={handleGenerationChange}/>
 
-        <main>
+        {/* keying it forces a re-render whenever a user changes the generation*/}
+        <main key={generation}>
             <div className="team-section">
               <h2>Your Team:</h2>
               <Team onUpdate={updateYourTeam}/>
@@ -51,11 +56,8 @@ function App() {
               <Team onUpdate={updateOpponentTeam}/>
             </div>
         </main>
-      </>
 
-      <footer>
-        <p> Built by <a href="logannick02.github.io">Logan Caraway</a> | Data from <a href="https://pokeapi.co/">PokeAPI</a> | Parts of UI inspired by <a href="https://mypokemonteam.com/">My Pokemon Team</a></p>
-      </footer>
+      <Footer />
     </GenerationProvider>
   )
 }

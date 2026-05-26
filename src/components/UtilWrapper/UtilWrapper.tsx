@@ -15,7 +15,7 @@ export const UtilWrapper = ({yourTeam, opponentTeam}: {yourTeam: (Pokemon|undefi
                     <TabsTrigger value="damage" index={2}>Damage Calc</TabsTrigger>
                 </TabsList>
                 <TabsContent value="type"><TypeMatchup yourTeam={yourTeam} opponentTeam={opponentTeam}/></TabsContent>
-                <TabsContent value="speed"><SpeedTiers/></TabsContent>
+                <TabsContent value="speed"><SpeedTiers yourTeam={yourTeam} opponentTeam={opponentTeam}/></TabsContent>
                 <TabsContent value="damage"><p>Work In Progress</p></TabsContent>
             </Tabs>
         </div>

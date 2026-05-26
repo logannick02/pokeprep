@@ -3,18 +3,31 @@
     flex-direction: row;
     table-layout: fixed;
     justify-content: center;
+    gap: 0.5rem;
+}
+
+.speed-tiers table {
+    border-spacing: 0;
+    border-collapse: collapse;
 }
 
 .speed-table th, .speed-table td {
     padding: 4px;
-    width: 80px;
-    overflow: hidden;   
+    width: 110px;
+    overflow: hidden;
+    word-wrap: break-word;
+    border: 0.5px solid black;
 }
 
-.opp {
+.speed-table td {
+    background-color: #96d9fc;
+    color: black;
+}
+
+.opp th {
     background-color: #8b0000;
 }
 
-.you {
+.you th {
     background-color: #000080;
 }

@@ -1,5 +1,5 @@
 export type PokemonData = {
-    bst: number[],
+    bst: [number, number, number, number, number, number],
     abilities: (string | null)[],
     types: (string | null)[],
     moves: string[],

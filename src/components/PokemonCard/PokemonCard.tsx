@@ -3,7 +3,7 @@ import { useGeneration } from "../../context/GenerationContext";
 import { useState, useMemo } from "react";
 import { formatMovAbil, formatName } from "../../utils/Utils";
 import { Pokemon } from "../../classes/Pokemon";
-import missing from "../../../public/broken.png"
+import missing from "../../assets/broken.png";
 import "./PokemonCard.css";
 
 
@@ -28,7 +28,7 @@ export const PokemonCard = ({index, onUpdate}: PokemonCardProps) => {
     const handlePokemonChange = (selectedName: string) => {
         if (selectedName) {
             const keyed = toKey(selectedName);
-            const newPokemon = new Pokemon(selectedName, [...availableMons[keyed].types]);
+            const newPokemon = new Pokemon(selectedName, [...availableMons[keyed].types], [...availableMons[keyed].bst]);
             setPokemon(newPokemon);
 
             setAvailableMoves(availableMons[keyed].moves.map(formatMovAbil));
