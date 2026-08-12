@@ -13,6 +13,14 @@
 .tm-display th, .tm-display td {
     padding: 4px;
     width: 80px;
+    height: 32px;
+    max-width: 80px;
     overflow: hidden;
     border: 0.5px solid black;
+}
+
+.tm-display td img {
+    object-fit: contain;
+    width: 100%;
+    height: 100%;
 }

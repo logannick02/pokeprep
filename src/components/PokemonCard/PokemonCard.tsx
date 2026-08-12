@@ -70,22 +70,23 @@ export const PokemonCard = ({index, onUpdate}: PokemonCardProps) => {
             <div className="item">
                 <Combobox options={pokemonNames} placeholder="Name" onChange={handlePokemonChange}/>
             </div>
+
             <div className="item">
-                <Combobox options={pokemon ? availableMoves : []} placeholder="Move 1" onChange={(move) => handleMoveChange(move, 0)}/>
+                <Combobox key={pokemon?.name} options={pokemon ? availableMoves : []} placeholder="Move 1" onChange={(move) => handleMoveChange(move, 0)}/>
             </div>
             <div className="spanning-img">
                 <img src={imageUrl} alt={pokemon ? pokemon.name : "No Pokemon selected."}></img></div>
             <div className="item">
-                <Combobox options={pokemon ? availableMoves : []} placeholder="Move 2" onChange={(move) => handleMoveChange(move, 1)}/>
+                <Combobox key={pokemon?.name} options={pokemon ? availableMoves : []} placeholder="Move 2" onChange={(move) => handleMoveChange(move, 1)}/>
             </div>
             <div className="item">
-                <Combobox options={pokemon ? availableMoves : []} placeholder="Move 3" onChange={(move) => handleMoveChange(move, 2)}/>
+                <Combobox key={pokemon?.name} options={pokemon ? availableMoves : []} placeholder="Move 3" onChange={(move) => handleMoveChange(move, 2)}/>
             </div>
             <div className="item">
-                <Combobox options={pokemon ? availableMoves : []} placeholder="Move 4" onChange={(move) => handleMoveChange(move, 3)}/>
+                <Combobox key={pokemon?.name} options={pokemon ? availableMoves : []} placeholder="Move 4" onChange={(move) => handleMoveChange(move, 3)}/>
             </div>
-            <div className="item"><Combobox options={pokemon ? availableAbilities : []} placeholder="Ability" onChange={handleAbilityChange}/></div>
-            <div className="item"><Combobox options={pokemon ? [] : []} placeholder="Item" onChange={handleItemChange}/></div>
+            <div className="item"><Combobox key={pokemon?.name} options={pokemon ? availableAbilities : []} placeholder="Ability" onChange={handleAbilityChange}/></div>
+            <div className="item"><Combobox key={pokemon?.name} options={pokemon ? [] : []} placeholder="Item" onChange={handleItemChange}/></div>
         </div>
     );
 }

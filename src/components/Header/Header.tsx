@@ -24,6 +24,7 @@ export const Header = ({generation, setGeneration}: HeaderProps) => {
             {generations.map((data) => (
               <li>
                 <Button 
+                  size="lg"
                   key={data.id} 
                   content={data.name} 
                   isSelected={data.id === generation}

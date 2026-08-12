@@ -13,7 +13,7 @@ export const gen2TypeChart: Record<string, Record<string, number>> = {
     normal: {ghost: 0, rock: 0.5, steel: 0.5},
     poison: {ghost: 0.5, grass: 2, ground: 0.5, poison: 0.5, rock: 0.5, steel: 0},
     psychic: {dark: 0, fighting: 2, poison: 2, psychic: 0.5, steel: 0.5},
-    rock: {fighting: 0.5, fire: 2, flying: 2, ground: 0.5, ice: 2, steel: 0.5},
+    rock: {bug: 2, fighting: 0.5, fire: 2, flying: 2, ground: 0.5, ice: 2, steel: 0.5},
     steel: {electric: 0.5, fire: 0.5, ice: 2, rock: 2, steel: 0.5, water: 0.5},
     water: {dragon: 0.5, fire: 2, grass: 0.5, ground: 2, rock: 2, water: 0.5}        
 }
@@ -34,7 +34,7 @@ export const gen6TypeChart: Record<string, Record<string, number>> = {
     normal: {ghost: 0, rock: 0.5, steel: 0.5},
     poison: {fairy: 2, ghost: 0.5, grass: 2, ground: 0.5, poison: 0.5, rock: 0.5, steel: 0},
     psychic: {dark: 0, fighting: 2, poison: 2, psychic: 0.5, steel: 0.5},
-    rock: {fighting: 0.5, fire: 2, flying: 2, ground: 0.5, ice: 2, steel: 0.5},
+    rock: {bug: 2, fighting: 0.5, fire: 2, flying: 2, ground: 0.5, ice: 2, steel: 0.5},
     steel: {electric: 0.5, fairy: 2, fire: 0.5, ice: 2, rock: 2, steel: 0.5, water: 0.5},
     water: {dragon: 0.5, fire: 2, grass: 0.5, ground: 2, rock: 2, water: 0.5}
 }
@@ -58,4 +58,15 @@ export const typeColors: Record<string, string> = {
   rock:     '#C9BB8A',
   steel:    '#5695A3',
   water:    '#539DDF',
+}
+
+export const weakValues: Record<number, number> = {
+    0: 3,
+    0.125: 2.5,
+    0.25: 2,
+    0.5: 1,
+    1: 0,
+    2: -1,
+    4: -2,
+    8: -2.5,
 }

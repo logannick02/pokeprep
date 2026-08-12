@@ -86,7 +86,7 @@ export const Combobox = ({options, placeholder, onChange}: ComboboxProps) => {
                     height="20"
                     onClick={() => handleClear()}
                 >
-                    <path d="M18 6L6 18M6 6l12 12" stroke="#f5f5f5" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M18 6L6 18M6 6l12 12" stroke="#f5f5f5" strokeWidth="2" strokeLinecap="round"/>
                 </svg>
             )}
 

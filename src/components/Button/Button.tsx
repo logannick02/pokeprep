@@ -1,6 +1,7 @@
 import "./Button.css"
 
 type ButtonProps = {
+    size: string;
     content: string;
     isSelected: boolean;
     leftEdge: boolean;
@@ -8,12 +9,13 @@ type ButtonProps = {
     onClick: () => void;
 }
 
-export const Button = ({content, isSelected, leftEdge, rightEdge, onClick}: ButtonProps) => {
+export const Button = ({size, content, isSelected, leftEdge, rightEdge, onClick}: ButtonProps) => {
     let cn = "button"
     cn += isSelected ? " selected" : "";
     cn += leftEdge ? " left-edge" : rightEdge ? " right-edge" : "";
+    cn += ` button--${size}`;
 
-    return (
+    return (    
         <button className={cn} onClick={onClick} type="button">{content}</button>
     );
 }
